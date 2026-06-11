@@ -1,0 +1,29 @@
+---
+all:
+  hosts:
+    web01:
+      ansible_host: 172.31.14.132
+
+    web02:
+      ansible_host: 172.31.7.170
+
+    db01:
+      ansible_host: 172.31.3.31
+
+
+  children:
+    webservers:
+      hosts:
+        web01:
+        web02:
+    dbservers:
+      hosts:
+        db01:
+
+    appservers:
+      children:
+        webservers:
+        dbservers:
+      vars:
+        ansible_user: ubuntu
+        ansible_ssh_private_key_file: OfficeLaptopKeyPair.pem
